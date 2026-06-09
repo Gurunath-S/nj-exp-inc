@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise — Personal Finance Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js and Lucide CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <i data-lucide="wallet" class="logo-icon"></i>
+                <span class="logo-text">Spend<span class="highlight">Wise</span></span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item active">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="transactions/transactions.html" class="nav-item">
+                    <i data-lucide="arrow-left-right"></i>
+                    <span>Transactions</span>
+                </a>
+                <a href="budgets/budgets.html" class="nav-item">
+                    <i data-lucide="pie-chart"></i>
+                    <span>Budgets & Goals</span>
+                </a>
+            </nav>
+
+            <button id="theme-toggle-btn" class="theme-toggle-btn">
+                <i data-lucide="sun" class="sun-icon"></i>
+                <i data-lucide="moon" class="moon-icon"></i>
+                <span>Toggle Theme</span>
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div>
+                    <h1 id="greeting">Welcome back!</h1>
+                    <p class="subtitle">Here is your financial overview.</p>
+                </div>
+            </header>
+
+            <!-- Cards Row -->
+            <section class="summary-grid">
+                <div class="card balance-card">
+                    <span class="card-label">Total Balance</span>
+                    <h2 class="card-value">$<span id="total-balance">0.00</span></h2>
+                </div>
+                <div class="card income-card">
+                    <span class="card-label">Total Income</span>
+                    <h2 class="card-value text-success">$<span id="total-income">0.00</span></h2>
+                </div>
+                <div class="card expense-card">
+                    <span class="card-label">Total Expenses</span>
+                    <h2 class="card-value text-danger">$<span id="total-expenses">0.00</span></h2>
+                </div>
+            </section>
+
+            <!-- Charts Row -->
+            <section class="charts-grid">
+                <div class="card chart-card">
+                    <h3>Cash Flow Trend</h3>
+                    <div class="chart-container">
+                        <canvas id="cashFlowChart"></canvas>
+                    </div>
+                </div>
+                <div class="card chart-card">
+                    <h3>Expenses by Category</h3>
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Previews Grid -->
+            <section class="previews-grid">
+                <div class="card preview-card">
+                    <div class="card-header">
+                        <h3>Recent Activity</h3>
+                        <a href="transactions/transactions.html" class="view-all-link">View All &rarr;</a>
+                    </div>
+                    <div id="recent-transactions-list" class="list-container">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <div class="card preview-card">
+                    <div class="card-header">
+                        <h3>Budget Limits</h3>
+                        <a href="budgets/budgets.html" class="view-all-link">Manage &rarr;</a>
+                    </div>
+                    <div id="budgets-summary-list" class="list-container">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Core State & Logic -->
+    <script src="shared.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>

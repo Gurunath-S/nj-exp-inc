@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise — Budgets</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="budgets.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <i data-lucide="wallet" class="logo-icon"></i>
+                <span class="logo-text">Spend<span class="highlight">Wise</span></span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="../index.html" class="nav-item">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="../transactions/transactions.html" class="nav-item">
+                    <i data-lucide="arrow-left-right"></i>
+                    <span>Transactions</span>
+                </a>
+                <a href="budgets.html" class="nav-item active">
+                    <i data-lucide="pie-chart"></i>
+                    <span>Budgets & Goals</span>
+                </a>
+            </nav>
+
+            <button id="theme-toggle-btn" class="theme-toggle-btn">
+                <i data-lucide="sun" class="sun-icon"></i>
+                <i data-lucide="moon" class="moon-icon"></i>
+                <span>Toggle Theme</span>
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div>
+                    <h1>Monthly Budgets</h1>
+                    <p class="subtitle">Set limits on monthly spending category-wise to keep track of your goals.</p>
+                </div>
+            </header>
+
+            <div class="split-layout">
+                <!-- Left Column: Set Budget Form -->
+                <section class="form-section">
+                    <div class="card form-card">
+                        <h3>Set Budget Limit</h3>
+                        <form id="budget-settings-form-main" class="budget-form">
+                            <div class="form-group">
+                                <label for="budget-category-select">Category</label>
+                                <select id="budget-category-select" required>
+                                    <option value="Food">Food</option>
+                                    <option value="Housing">Housing</option>
+                                    <option value="Utilities">Utilities</option>
+                                    <option value="Transportation">Transportation</option>
+                                    <option value="Entertainment">Entertainment</option>
+                                    <option value="Shopping">Shopping</option>
+                                    <option value="Others">Others</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="budget-limit-input">Monthly Budget Limit ($)</label>
+                                <input type="number" id="budget-limit-input" min="0" placeholder="e.g. 500" required>
+                            </div>
+
+                            <button type="submit" class="btn-primary">Save Budget Goal</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Right Column: Budgets detailed lists -->
+                <section class="budgets-list-section">
+                    <div class="card budgets-card">
+                        <h3>Current Goals</h3>
+                        <div id="detailed-budgets-list" class="budgets-container">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- State & Local Scripts -->
+    <script src="../shared.js"></script>
+    <script src="budgets.js"></script>
+</body>
+</html>
